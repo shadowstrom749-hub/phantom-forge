@@ -1,0 +1,1379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b12">
+<title>PHANTOM FORGE | Official</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --cyan: #00eaff;
+  --bg: #070b12;
+  --panel: #101a27;
+  --muted: #aabaca;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  background: #00dfff;
+  filter: blur(120px);
+  opacity: .13;
+  border-radius: 50%;
+  z-index: -2;
+  animation: float 8s infinite alternate;
+  pointer-events: none;
+}
+
+.glow.one {
+  top: 10%;
+  left: -100px;
+}
+
+.glow.two {
+  bottom: 5%;
+  right: -100px;
+}
+
+@keyframes float {
+  to {
+    transform: translate(100px, 80px);
+  }
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 6%;
+  background: rgba(7,11,18,.97);
+  border-bottom: 1px solid #183343;
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-weight: 900;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  object-fit: cover;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav > a {
+  color: #d4e1ec;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav > a:hover {
+  color: var(--cyan);
+}
+
+/* HEADER MODS DROPDOWN */
+
+.mods-wrap {
+  position: relative;
+}
+
+.mods-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.mods-toggle:hover {
+  color: var(--cyan);
+}
+
+.mods-menu {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 225px;
+  background: #101d2a;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 10px 30px #0009;
+}
+
+.mods-menu.active {
+  display: flex;
+  animation: appear .2s ease;
+}
+
+.mod-button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  background: #142638;
+  border: 1px solid #24516a;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.mod-button span {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.mod-button:hover {
+  background: #174256;
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.menu {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 570px;
+  padding: 85px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      #073849,
+      transparent 55%
+    );
+  animation: appear 1s ease;
+}
+
+.hero-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 30px #00eaff55;
+  margin-bottom: 25px;
+}
+
+.tag {
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 9vw, 75px);
+  line-height: 1.08;
+}
+
+.hero h1 span,
+.heading span {
+  color: var(--cyan);
+  text-shadow: 0 0 20px #00eaff33;
+}
+
+.hero p {
+  max-width: 500px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.btn {
+  display: inline-block;
+  width: fit-content;
+  padding: 14px 24px;
+  background: var(--cyan);
+  color: #00131a;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #00eaff66;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 8%;
+  scroll-margin-top: 75px;
+}
+
+.heading {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #93a7b8;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* CONTENT CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #263c4e;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 30px #00eaff15;
+}
+
+.card-art {
+  height: 145px;
+  background: linear-gradient(135deg,#123b4b,#17202d);
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.card-content h3 {
+  font-size: 18px;
+}
+
+.card-content p {
+  color: #a3b4c3;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.card-content a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card-content a:hover {
+  color: white;
+}
+
+/* CLICKABLE MODS CARD */
+
+.mods-card {
+  border-color: #006b82;
+  background: linear-gradient(145deg,#102b3c,#101a27);
+}
+
+.mods-card .card-art {
+  background: linear-gradient(135deg,#07536a,#142638);
+}
+
+.mods-card:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 25px #00eaff25;
+}
+
+/* MODS SECTION */
+
+#mods {
+  background: #0b1520;
+}
+
+.mods-intro {
+  color: #93a7b8;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.mods-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.mods-item {
+  background: #101d2a;
+  border: 1px solid #284354;
+  border-radius: 12px;
+  padding: 23px;
+  transition: .3s;
+}
+
+.mods-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 25px #00eaff16;
+}
+
+.mods-item .icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.mods-item h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.mods-item p {
+  color: #a3b4c3;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.mods-item a {
+  display: inline-block;
+  color: var(--cyan);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 10px 14px;
+  border: 1px solid #24516a;
+  border-radius: 6px;
+  transition: .2s;
+}
+
+.mods-item a:hover {
+  background: var(--cyan);
+  color: #00131a;
+  border-color: var(--cyan);
+}
+
+/* ABOUT */
+
+.about {
+  background: #0d1722;
+  text-align: center;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+  color: #aabaca;
+  line-height: 1.9;
+}
+
+/* COMMUNITY */
+
+.stats {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid #284354;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.stat h3 {
+  color: var(--cyan);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.stat p {
+  color: #aabaca;
+  font-size: 12px;
+}
+
+.progress-wrap {
+  margin: 25px 0;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #aabaca;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 12px;
+  background: #1d3040;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#00b8d4,#00eaff);
+  border-radius: 20px;
+  box-shadow: 0 0 15px #00eaff77;
+  transition: width .5s ease;
+}
+
+.note {
+  font-size: 12px;
+  color: #8296a8;
+  margin: 12px 0 25px;
+}
+
+/* SOCIAL */
+
+.social {
+  text-align: center;
+  background: radial-gradient(
+    ellipse,
+    #103342,
+    #070b12 75%
+  );
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.social-links a {
+  color: white;
+  text-decoration: none;
+  background: #152432;
+  border: 1px solid #2a4658;
+  padding: 15px 22px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.social-links a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: #05080d;
+  border-top: 1px solid #243746;
+  color: #8295a6;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--cyan);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  header {
+    padding: 12px 5%;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 67px;
+    left: 0;
+    width: 100%;
+    background: #101a27;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav > a {
+    display: block;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .mods-wrap {
+    width: 100%;
+  }
+
+  .mods-toggle {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #142638;
+    border: 1px solid #24516a;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .mods-menu {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .hero {
+    min-height: 530px;
+    padding: 70px 7%;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .progress-info {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- HEADER -->
+
+<header>
+
+  <a href="#home" class="brand">
+    <img src="phantom-forge-logo.png" alt="Crowned Creeper">
+    PHANTOM FORGE
+  </a>
+
+  <button class="menu"
+          id="menuButton"
+          onclick="toggleMenu()"
+          aria-label="Toggle navigation"
+          aria-expanded="false">
+    ☰
+  </button>
+
+  <nav id="nav">
+
+    <a href="#home" onclick="closeMenu()">HOME</a>
+
+    <a href="#content" onclick="closeMenu()">CONTENT</a>
+
+    <div class="mods-wrap">
+
+      <button class="mods-toggle"
+              id="modsToggle"
+              onclick="toggleMods()"
+              aria-expanded="false"
+              aria-controls="modsMenu">
+        MINECRAFT MODS ▼
+      </button>
+
+      <div class="mods-menu" id="modsMenu">
+
+        <a class="mod-button"
+           href="https://www.curseforge.com/minecraft-bedrock/addons/brineflash-offhand"
+           target="_blank"
+           rel="noopener noreferrer">
+          ⚔️ BrineFlash OffHand
+          <span>OPEN CURSEFORGE ↗</span>
+        </a>
+
+        <a class="mod-button"
+           href="https://www.curseforge.com/minecraft-bedrock/texture-packs/rg-shader-v2-1-renderdragon-support-2"
+           target="_blank"
+           rel="noopener noreferrer">
+          🌌 RG Shader
+          <span>OPEN CURSEFORGE ↗</span>
+        </a>
+
+        <a class="mod-button"
+           href="https://www.curseforge.com/minecraft-bedrock/texture-packs/origin-animation"
+           target="_blank"
+           rel="noopener noreferrer">
+          🎬 Origin Animation
+          <span>OPEN CURSEFORGE ↗</span>
+        </a>
+
+        <a class="mod-button"
+           href="https://www.curseforge.com/minecraft-bedrock/addons/vdx-legacy-desktop-ui"
+           target="_blank"
+           rel="noopener noreferrer">
+          💻 VDX: Java/Desktop
+          <span>OPEN CURSEFORGE ↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <a href="#about" onclick="closeMenu()">ABOUT</a>
+
+    <a href="#community" onclick="closeMenu()">COMMUNITY</a>
+
+    <a href="#social" onclick="closeMenu()">SOCIAL</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+  <img class="hero-logo"
+       src="phantom-forge-logo.png"
+       alt="Phantom Forge">
+
+  <div class="tag">
+    THE OFFICIAL GAMING EXPERIENCE
+  </div>
+
+  <h1>
+    WELCOME TO<br>
+    <span>PHANTOM FORGE</span>
+  </h1>
+
+  <p>
+    Minecraft adventures, survival challenges,
+    experiments and unforgettable gaming moments.
+    Welcome to the Forge!
+  </p>
+
+  <a class="btn"
+     href="https://youtube.com/@phantom-forge-mc"
+     target="_blank"
+     rel="noopener noreferrer">
+    VISIT YOUTUBE CHANNEL ↗
+  </a>
+
+</section>
+
+<!-- CONTENT -->
+
+<section id="content">
+
+  <h2 class="heading">
+    OUR <span>CONTENT</span>
+  </h2>
+
+  <p class="description">
+    Discover the world of Phantom Forge.
+    Choose your favourite Minecraft content.
+  </p>
+
+  <div class="cards">
+
+    <!-- SURVIVAL ADVENTURES -->
+
+    <div class="card">
+
+      <div class="card-art">⛏️</div>
+
+      <div class="card-content">
+
+        <h3>Survival Adventures</h3>
+
+        <p>
+          Explore Minecraft worlds, survive dangerous
+          challenges and experience exciting adventures.
+        </p>
+
+        <a href="https://youtube.com/@phantom-forge-mc"
+           target="_blank"
+           rel="noopener noreferrer">
+          WATCH VIDEOS ↗
+        </a>
+
+      </div>
+    </div>
+
+    <!-- NOOB TO KING -->
+
+    <div class="card">
+
+      <div class="card-art">👑</div>
+
+      <div class="card-content">
+
+        <h3>Noob To King</h3>
+
+        <p>
+          Follow the journey from a complete beginner
+          to the ultimate Minecraft king.
+        </p>
+
+        <a href="https://youtube.com/@phantom-forge-mc"
+           target="_blank"
+           rel="noopener noreferrer">
+          WATCH VIDEOS ↗
+        </a>
+
+      </div>
+    </div>
+
+    <!-- MINECRAFT TIPS -->
+
+    <div class="card">
+
+      <div class="card-art">💎</div>
+
+      <div class="card-content">
+
+        <h3>Minecraft Tips</h3>
+
+        <p>
+          Discover Minecraft tricks, secrets,
+          tutorials and useful information.
+        </p>
+
+        <a href="https://youtube.com/@phantom-forge-mc"
+           target="_blank"
+           rel="noopener noreferrer">
+          WATCH VIDEOS ↗
+        </a>
+
+      </div>
+    </div>
+
+    <!-- MODS CARD - FIXED -->
+
+    <div class="card mods-card">
+
+      <a href="#mods"
+         class="card-link"
+         aria-label="Explore Minecraft Mods">
+
+        <div class="card-art">
+          🧩
+        </div>
+
+        <div class="card-content">
+
+          <h3>Minecraft Mods</h3>
+
+          <p>
+            Explore addons, shaders, animations,
+            resource packs and amazing Minecraft mods.
+          </p>
+
+          <span style="
+            display:inline-block;
+            color:var(--cyan);
+            font-size:13px;
+            font-weight:bold;
+          ">
+            EXPLORE MODS ↗
+          </span>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DEDICATED MODS SECTION -->
+
+<section id="mods">
+
+  <h2 class="heading">
+    MINECRAFT <span>MODS</span>
+  </h2>
+
+  <p class="mods-intro">
+    Explore the Minecraft Bedrock addons,
+    shaders, animations and resource packs
+    featured by PHANTOM FORGE.
+    Tap any item to open its CurseForge page.
+  </p>
+
+  <div class="mods-grid">
+
+    <!-- BRINEFLASH -->
+
+    <div class="mods-item">
+
+      <div class="icon">⚔️</div>
+
+      <h3>BrineFlash OffHand</h3>
+
+      <p>
+        Explore the BrineFlash OffHand addon
+        for Minecraft Bedrock.
+      </p>
+
+      <a href="https://www.curseforge.com/minecraft-bedrock/addons/brineflash-offhand"
+         target="_blank"
+         rel="noopener noreferrer">
+        OPEN CURSEFORGE ↗
+      </a>
+
+    </div>
+
+    <!-- RG SHADER -->
+
+    <div class="mods-item">
+
+      <div class="icon">🌌</div>
+
+      <h3>RG Shader</h3>
+
+      <p>
+        Discover RG Shader and its visual
+        enhancements for Minecraft Bedrock.
+      </p>
+
+      <a href="https://www.curseforge.com/minecraft-bedrock/texture-packs/rg-shader-v2-1-renderdragon-support-2"
+         target="_blank"
+         rel="noopener noreferrer">
+        OPEN CURSEFORGE ↗
+      </a>
+
+    </div>
+
+    <!-- ORIGIN ANIMATION -->
+
+    <div class="mods-item">
+
+      <div class="icon">🎬</div>
+
+      <h3>Origin Animation</h3>
+
+      <p>
+        Check out the Origin Animation
+        resource pack for Minecraft.
+      </p>
+
+      <a href="https://www.curseforge.com/minecraft-bedrock/texture-packs/origin-animation"
+         target="_blank"
+         rel="noopener noreferrer">
+        OPEN CURSEFORGE ↗
+      </a>
+
+    </div>
+
+    <!-- VDX UI -->
+
+    <div class="mods-item">
+
+      <div class="icon">💻</div>
+
+      <h3>VDX: Java/Desktop UI</h3>
+
+      <p>
+        Explore the VDX Legacy Desktop UI
+        resource pack for Bedrock.
+      </p>
+
+      <a href="https://www.curseforge.com/minecraft-bedrock/addons/vdx-legacy-desktop-ui"
+         target="_blank"
+         rel="noopener noreferrer">
+        OPEN CURSEFORGE ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <h2 class="heading">
+    ABOUT <span>US</span>
+  </h2>
+
+  <p>
+    PHANTOM FORGE is a Minecraft gaming channel
+    focused on gameplay, challenges, experiments
+    and entertainment.
+
+    Join the community and become part of the Forge!
+  </p>
+
+  <a class="btn"
+     href="https://youtube.com/@phantom-forge-mc"
+     target="_blank"
+     rel="noopener noreferrer">
+    DISCOVER MORE ↗
+  </a>
+
+</section>
+
+<!-- COMMUNITY -->
+
+<section id="community">
+
+  <h2 class="heading">
+    OUR <span>COMMUNITY</span>
+  </h2>
+
+  <p class="description">
+    Every subscriber helps the Forge grow.
+    Our next milestone is 5,000 subscribers!
+  </p>
+
+  <div class="stats">
+
+    <div class="stat">
+
+      <h3 id="subscriberCount">500</h3>
+
+      <p>CURRENT SUBSCRIBERS</p>
+
+    </div>
+
+    <div class="stat">
+
+      <h3 id="subscriberGoal">5,000</h3>
+
+      <p>SUBSCRIBER GOAL</p>
+
+    </div>
+
+  </div>
+
+  <!-- SUBSCRIBER PROGRESS -->
+
+  <div class="progress-wrap">
+
+    <div class="progress-info">
+
+      <span>SUBSCRIBER PROGRESS</span>
+
+      <span id="progressText">10%</span>
+
+    </div>
+
+    <div class="progress-track">
+
+      <div class="progress-fill"
+           id="progressFill">
+      </div>
+
+    </div>
+
+    <p class="note" id="remainingText">
+      4,500 more subscribers to reach the goal!
+    </p>
+
+  </div>
+
+  <a class="btn"
+     href="https://youtube.com/@phantom-forge-mc"
+     target="_blank"
+     rel="noopener noreferrer">
+    SUBSCRIBE ON YOUTUBE ↗
+  </a>
+
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section class="social" id="social">
+
+  <h2 class="heading">
+    CONNECT <span>WITH US</span>
+  </h2>
+
+  <p class="description">
+    Follow Phantom Forge on social media.
+  </p>
+
+  <div class="social-links">
+
+    <a href="https://youtube.com/@phantom-forge-mc"
+       target="_blank"
+       rel="noopener noreferrer">
+      ▶ YouTube
+    </a>
+
+    <a href="https://www.instagram.com/g4ut_ham_?cnvx=NDEyMjNzcjhvMzZ1"
+       target="_blank"
+       rel="noopener noreferrer">
+      ◎ Instagram
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>👑 PHANTOM FORGE</p>
+
+  <p>BUILT FOR GAMERS.</p>
+
+  <p>
+    © <span id="year"></span> PHANTOM FORGE
+  </p>
+
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+function toggleMenu() {
+
+  const nav = document.getElementById("nav");
+  const button = document.getElementById("menuButton");
+
+  nav.classList.toggle("active");
+
+  button.setAttribute(
+    "aria-expanded",
+    nav.classList.contains("active")
+  );
+
+}
+
+/* CLOSE NAVIGATION */
+
+function closeMenu() {
+
+  document.getElementById("nav")
+    .classList.remove("active");
+
+  document.getElementById("modsMenu")
+    .classList.remove("active");
+
+  document.getElementById("menuButton")
+    .setAttribute("aria-expanded", "false");
+
+  document.getElementById("modsToggle")
+    .setAttribute("aria-expanded", "false");
+
+}
+
+/* HEADER MODS DROPDOWN */
+
+function toggleMods() {
+
+  const modsMenu = document.getElementById("modsMenu");
+  const button = document.getElementById("modsToggle");
+
+  modsMenu.classList.toggle("active");
+
+  button.setAttribute(
+    "aria-expanded",
+    modsMenu.classList.contains("active")
+  );
+
+}
+
+/* CLOSE DROPDOWN WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+  const modsWrap = document.querySelector(".mods-wrap");
+
+  if (!modsWrap.contains(event.target)) {
+
+    document.getElementById("modsMenu")
+      .classList.remove("active");
+
+    document.getElementById("modsToggle")
+      .setAttribute("aria-expanded", "false");
+
+  }
+
+});
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* SUBSCRIBER COUNTER */
+
+const currentSubscribers = 500;
+const subscriberGoal = 5000;
+
+function updateSubscriberProgress() {
+
+  const percentage = Math.min(
+    100,
+    (currentSubscribers / subscriberGoal) * 100
+  );
+
+  const remaining = Math.max(
+    0,
+    subscriberGoal - currentSubscribers
+  );
+
+  document.getElementById("subscriberCount")
+    .textContent = currentSubscribers.toLocaleString("en-IN");
+
+  document.getElementById("subscriberGoal")
+    .textContent = subscriberGoal.toLocaleString("en-IN");
+
+  document.getElementById("progressText")
+    .textContent = percentage + "%";
+
+  document.getElementById("progressFill")
+    .style.width = percentage + "%";
+
+  document.getElementById("remainingText")
+    .textContent = remaining === 0
+      ? "GOAL REACHED! CONGRATULATIONS!"
+      : remaining.toLocaleString("en-IN") +
+        " more subscribers to reach the goal!";
+
+}
+
+updateSubscriberProgress();
+
+/* ANIMATED PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame;
+
+function resize() {
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+}
+
+function createParticles() {
+
+  particles = [];
+
+  const amount = Math.min(
+    45,
+    Math.floor(window.innerWidth / 9)
+  );
+
+  for (let i = 0; i < amount; i++) {
+
+    particles.push({
+
+      x: Math.random() * window.innerWidth,
+
+      y: Math.random() * window.innerHeight,
+
+      size: Math.random() * 2 + 1,
+
+      speed: Math.random() * .35 + .1
+
+    });
+
+  }
+
+}
+
+function animate() {
+
+  ctx.clearRect(
+    0,
+    0,
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  particles.forEach(p => {
+
+    p.y -= p.speed;
+
+    if (p.y < 0) {
+
+      p.y = window.innerHeight;
+
+      p.x = Math.random() * window.innerWidth;
+
+    }
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle = "#00eaff";
+
+    ctx.globalAlpha = .55;
+
+    ctx.fill();
+
+  });
+
+  ctx.globalAlpha = 1;
+
+  animationFrame = requestAnimationFrame(animate);
+
+}
+
+resize();
+createParticles();
+animate();
+
+window.addEventListener("resize", function() {
+
+  resize();
+  createParticles();
+
+});
+
+/* REDUCE ANIMATION WHEN REQUESTED */
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+  cancelAnimationFrame(animationFrame);
+
+  ctx.clearRect(
+    0,
+    0,
+    window.innerWidth,
+    window.innerHeight
+  );
+
+}
+
+</script>
+
+</body>
+</html>
